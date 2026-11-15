@@ -1,0 +1,291 @@
+================================================================
+  JARVIS - TODO LO QUE LE PUEDES PEDIR
+================================================================
+
+  Di "Jarvis" y la orden en la misma frase:
+
+      "Jarvis, abre Chrome"
+      "Jarvis, resumen del día"
+
+  Habla normal, sin prisas. El orbe te dice qué está pasando:
+
+      AZUL    = en reposo, esperando
+      ROJO    = te está oyendo (háblale)
+      MORADO  = está pensando
+      CIAN    = te está contestando
+
+
+----------------------------------------------------------------
+  1. PROGRAMAS
+----------------------------------------------------------------
+  "Jarvis, abre Chrome"
+  "Jarvis, abre Spotify"
+  "Jarvis, abre la calculadora"
+  "Jarvis, abre el bloc de notas"
+  "Jarvis, abre Word"
+  "Jarvis, abre Steam"
+  "Jarvis, cierra Chrome"
+  "Jarvis, cierra Spotify"
+
+  Abre las apps que aparecen en el menú de Inicio de Windows.
+  Para cerrar, dice el nombre del programa.
+
+
+----------------------------------------------------------------
+  2. CARPETAS Y ARCHIVOS
+----------------------------------------------------------------
+  "Jarvis, abre la carpeta de descargas"
+  "Jarvis, abre documentos"
+  "Jarvis, abre el escritorio"
+  "Jarvis, abre imágenes"
+  "Jarvis, abre la música"
+  "Jarvis, abre los vídeos"
+
+  Crear cosas:
+  "Jarvis, crea una carpeta llamada Proyectos"
+  "Jarvis, crea un documento con la lista de la compra"
+
+  Los documentos se guardan en Documentos > Jarvis.
+
+
+----------------------------------------------------------------
+  3. INTERNET
+----------------------------------------------------------------
+  "Jarvis, busca en Google recetas de pasta"
+  "Jarvis, busca en internet el tiempo en Barcelona"
+  "Jarvis, abre la página de YouTube"
+
+  Ojo: para buscar hay que decir "busca en Google" o
+  "busca en internet". Si dices solo "abre YouTube", abrirá
+  la aplicación, no la web.
+
+
+----------------------------------------------------------------
+  4. MÚSICA (Spotify)
+----------------------------------------------------------------
+  "Jarvis, pon Despacito"
+  "Jarvis, pon la playlist de los 80"
+  "Jarvis, pausa la música"
+  "Jarvis, sigue con la música"
+  "Jarvis, siguiente canción"
+  "Jarvis, canción anterior"
+
+  Spotify tiene que estar abierto en algún dispositivo
+  (el PC o el móvil).
+
+
+----------------------------------------------------------------
+  5. EL DÍA A DÍA
+----------------------------------------------------------------
+  "Jarvis, resumen del día"       (hora, tiempo, luna, batería)
+  "Jarvis, qué tiempo hace"
+  "Jarvis, buenos días"
+  "Jarvis, qué hora es"
+
+
+----------------------------------------------------------------
+  6. RECORDATORIOS
+----------------------------------------------------------------
+  "Jarvis, recuérdame sacar la basura en 10 minutos"
+  "Jarvis, recuérdame llamar a mamá a las 18:30"
+  "Jarvis, recuérdame regar las plantas mañana a las 9"
+
+  Entiende: "en 5 minutos", "en media hora", "en 2 horas",
+  "a las 18:30" y "mañana a las 8".
+
+  Te avisa hablando cuando llega el momento, aunque hayas
+  cerrado la ventana del orbe.
+
+
+----------------------------------------------------------------
+  7. VOLUMEN, WIFI Y BLUETOOTH
+----------------------------------------------------------------
+  "Jarvis, sube el volumen"
+  "Jarvis, baja el volumen"
+  "Jarvis, silencia"
+  "Jarvis, pon el volumen al 40"
+
+  "Jarvis, apaga el bluetooth"
+  "Jarvis, enciende el bluetooth"
+  "Jarvis, apaga el wifi"
+
+  Cuidado con el wifi: si lo apaga, Jarvis deja de oírte
+  hasta que lo vuelvas a encender él solo (10 minutos) o
+  lo enciendas tú a mano.
+
+
+----------------------------------------------------------------
+  8. EL ORDENADOR
+----------------------------------------------------------------
+  "Jarvis, haz una captura"       (se guarda en Imágenes y, si
+                                   Telegram está puesto, te llega
+                                   la foto al móvil)
+  "Jarvis, cómo está el PC"       (datos del equipo)
+  "Jarvis, cuánto llevas gastado" (peticiones y tokens)
+  "Jarvis, cuántos créditos te quedan"  (voz de Fish Audio)
+
+
+----------------------------------------------------------------
+  9. CHARLA (preguntas libres)
+----------------------------------------------------------------
+  "Jarvis, cuéntame un chiste"
+  "Jarvis, qué es la fotosíntesis"
+  "Jarvis, recomiéndame una peli"
+  "Jarvis, en qué año llegó el hombre a la luna"
+
+  Contesta en voz alta y en frases cortas, así que preguntas
+  concretas funcionan mejor que discursos largos.
+
+
+----------------------------------------------------------------
+  10. MODO CONVERSACIÓN (sin decir "Jarvis" cada vez)
+----------------------------------------------------------------
+  Para activarlo:
+      "Jarvis, activa el modo charla"
+      "Jarvis, modo conversación"
+
+  A partir de ahí puedes hablarle directamente:
+      "¿qué me recomiendas para cenar?"
+      "estoy cansado"
+
+  Para salir:
+      "adiós"   o   "salir"
+
+  Aviso: en este modo contesta también a la tele o a quien
+  hable cerca. Es el precio de no necesitar la palabra clave.
+
+
+----------------------------------------------------------------
+  11. QUE TE RECUERDE COSAS DE TI
+----------------------------------------------------------------
+  "Jarvis, recuerda que mi perro se llama Toby"
+  "Jarvis, recuerda que mi cumpleaños es el 5 de mayo"
+  "Jarvis, olvida lo de mi perro"
+
+  Lo usa después en las conversaciones ("¿cómo se llamaba
+  mi perro?").
+
+
+----------------------------------------------------------------
+  12. CALLARLO
+----------------------------------------------------------------
+  Mientras habla, puedes decirle:
+
+      "para"      "basta"      "silencio"      "cállate"
+
+  y se calla al momento (también con el atajo Ctrl+Shift+S).
+
+
+----------------------------------------------------------------
+  13. ATAJOS DE TECLADO (funcionan siempre)
+----------------------------------------------------------------
+  Ctrl + Shift + J     mostrar u ocultar el orbe
+  Ctrl + Shift + S     callarle al instante
+  Ctrl + Shift + P     apagar/encender el micrófono (privacidad)
+
+  Cerrar el orbe (ESC o la X) apaga el asistente.
+  Para solo esconderlo, usa Ctrl+Shift+J.
+
+
+----------------------------------------------------------------
+  14. NOVEDADES
+----------------------------------------------------------------
+  El tiempo de varios días:
+      "Jarvis, ¿va a llover mañana?"
+      "Jarvis, el tiempo de esta semana"
+
+  Dinero:
+      "Jarvis, ¿cuánto son 50 dólares en euros?"
+      "Jarvis, ¿a cómo está el bitcoin?"
+
+  Vídeos:
+      "Jarvis, pon el vídeo de recetas de pasta en YouTube"
+
+  El equipo:
+      "Jarvis, bloquea el equipo"
+      "Jarvis, suspende el equipo"      (pregunta antes)
+
+  Modo debate (te lleva la contraria a propósito):
+      "Jarvis, activa el debate"
+      "Jarvis, quita el debate"
+
+  Comprobar que todo va bien:
+      "Jarvis, haz un diagnóstico"
+
+  Por el móvil (Telegram): los recordatorios te llegan al
+  teléfono y también puedes escribirle órdenes al bot.
+
+  Agenda:
+      "Jarvis, apunta al dentista el viernes a las 10"
+      "Jarvis, ¿qué tengo mañana?"
+      "Jarvis, ¿qué tengo el lunes?"
+
+  Cine (cartelera real de tus cines):
+      "Jarvis, ¿qué ponen hoy en el Yelmo?"
+      "Jarvis, ¿a qué hora dan Clayface en el Ocine?"
+      "Jarvis, de qué va El padrino"
+
+  Juegos (Steam y Epic):
+      "Jarvis, abre Fortnite"
+      "Jarvis, abre Rocket League"
+      "Jarvis, abre Terraria"
+
+  Dictado (escribe donde tengas el cursor):
+      "Jarvis, dicta"     → hablas y se escribe solo
+      "fin"               → para el dictado
+
+  Ajustes (ventana para cambiar cosas sin tocar código):
+      "Jarvis, abre los ajustes"
+
+
+----------------------------------------------------------------
+  15. COSAS QUE CONVIENE SABER
+----------------------------------------------------------------
+  - Solo puede haber un Jarvis abierto a la vez.
+  - Necesita internet: las órdenes y la voz van por la nube.
+  - Si dice "no te he entendido": repite la frase más clara
+    o añade "Jarvis" al principio.
+  - Si no abre un programa, es que no está en la lista de
+    aplicaciones: pídele a Salah que la añada.
+  - Los acentos y las mayúsculas le dan igual.
+  - El orbe es azul (en reposo), morado (pensando) y cian
+    (hablando). Si contesta despacio, espera un momento.
+  - Antes de cerrar un programa o suspender, pregunta "¿seguro?":
+    contesta "sí" o "vale"; cualquier otra cosa lo cancela.
+  - Si un día no responde, casi siempre es que se ha cerrado:
+    desde el móvil, escríbele algo al bot y se vuelve a abrir.
+
+
+================================================================
+  PARA EL DUEÑO (mantenimiento, no hace falta saberlo de memoria)
+================================================================
+  Panel de ajustes (ventana):
+      python herramientas/ajustes.py
+
+  Comprobar que todo funciona:
+      python herramientas/diagnostico.py
+      python herramientas/prueba_general.py
+
+  Volver a escanear apps y juegos (Steam/Epic):
+      python herramientas/escaner_apps.py
+
+  Google Calendar (autorizar una vez):
+      python -m modulos.google_calendar --autorizar
+
+  Encender el PC desde el móvil (Wake-on-LAN):
+      python herramientas/wol.py        (da la MAC y la IP)
+
+  Estado del portero (enciende Jarvis desde Telegram):
+      python herramientas/portero.py --estado
+
+  Cerrar copias sueltas de Jarvis:
+      python herramientas/parar_jarvis.py
+
+
+================================================================
+  Resumen rápido para copiar:
+  "Jarvis, abre Chrome" / "Jarvis, resumen del día" /
+  "Jarvis, pon música" / "Jarvis, recuérdame X en 10 minutos" /
+  "Jarvis, activa el modo charla" / "Jarvis, ciérrate" /
+  "Jarvis, ¿qué tengo mañana?" / "Jarvis, abre los ajustes"
+================================================================

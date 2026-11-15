@@ -1,0 +1,35 @@
+# --- Secretos: NUNCA subir ---
+.env
+.env.*
+!.env.ejemplo
+# token de Spotify (es un archivo, no una carpeta: sin la barra final)
+.cache
+.cache/
+
+# --- Datos personales del asistente (charla, memoria, agenda, token de Google...) ---
+datos/*
+!datos/README.md
+
+# --- Registros (contienen lo que has dicho) ---
+logs/*
+!logs/README.md
+
+# --- Restos y temporales ---
+__pycache__/
+*.py[cod]
+.verify_tmp/
+.venv/
+venv/
+_modelos_prueba/
+*.tmp
+*.parcial
+*.zip
+
+# --- Editor ---
+.vscode/
+.idea/
+*.swp
+
+# --- Sistema ---
+Thumbs.db
+desktop.ini
