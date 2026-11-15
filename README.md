@@ -26,6 +26,10 @@ Flujo: **Micrófono (SpeechRecognition) → Cerebro (Groq) → Acciones (Python)
 
 4. Ajustes (ciudad, wake words, tiempos, voz...) en `config/settings.py`.
 
+> **¿Se lo vas a pasar a otra persona?** Tienes la guía completa, con todo lo que hay que
+> cambiar (ciudad, cines, MAC, claves, atajos), en
+> [`GUIA_INSTALACION.pdf`](GUIA_INSTALACION.pdf).
+
 ## Uso
 
 ```
