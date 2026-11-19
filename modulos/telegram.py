@@ -196,6 +196,17 @@ def _es_captura(texto):
 
     limpio = " ".join(normalizar(texto).replace("!", " ").replace(".", " ").split())
     return limpio in _CAPTURAS
+def _es_ventanas(texto):
+    """True si pregunta qué hay abierto (se contesta al momento, sin llamar al cerebro)."""
+    from modulos.texto import normalizar
+
+    limpio = " ".join(normalizar(texto).replace("?", " ").replace("!", " ").split())
+    claves = ("que tengo abierto", "que aplicaciones tengo abiertas", "que ventanas hay",
+              "que programas tengo abiertos", "ventanas abiertas", "que hay abierto",
+              "aplicaciones abiertas", "que esta abierto")
+    return any(clave in limpio for clave in claves)
+
+
 def _procesar(texto):
     """Interpreta y ejecuta una orden escrita; devuelve lo que contestaría Jarvis."""
     import sys
@@ -214,15 +225,21 @@ def _procesar(texto):
             briefing.decir = respuestas.append  # el briefing también al móvil
         accion, resultado = {}, None
         try:
-            accion = cerebro.interpretar_orden(texto)
-            # Desde el móvil ya lo pides tú por escrito: no hace falta preguntar otra vez
-            # (era lo que pasaba con "cierra chrome" por Telegram).
-            resultado = cerebro.ejecutar_accion(accion, confirmado=True)
-            if resultado == "salir":
-                # El apagado real lo hace el bucle de voz al ver esta señal (cierre limpio).
-                pedir_salida()
-                respuestas.clear()  # que no lleguen dos mensajes seguidos
-                respuestas.append("Apagando Jarvis en el PC. Hasta luego.")
+            if _es_ventanas(texto):
+                # Contestación directa: no hace falta consultar al cerebro.
+                from modulos import control
+                accion = {"accion": "listar_ventanas"}
+                respuestas.append(control.listar_ventanas())
+            else:
+                accion = cerebro.interpretar_orden(texto)
+                # Desde el móvil ya lo pides tú por escrito: no hace falta preguntar otra vez
+                # (era lo que pasaba con "cierra chrome" por Telegram).
+                resultado = cerebro.ejecutar_accion(accion, confirmado=True)
+                if resultado == "salir":
+                    # El apagado real lo hace el bucle de voz al ver esta señal (cierre limpio).
+                    pedir_salida()
+                    respuestas.clear()  # que no lleguen dos mensajes seguidos
+                    respuestas.append("Apagando Jarvis en el PC. Hasta luego.")
         except Exception as e:  # noqa: BLE001
             respuestas.append(f"Ha fallado: {e}")
         finally:

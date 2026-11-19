@@ -21,6 +21,8 @@ __pycache__/
 .venv/
 venv/
 _modelos_prueba/
+# datos de idioma del OCR (6 MB, se descargan con herramientas/instalar_ocr.py)
+tessdata/
 *.tmp
 *.parcial
 *.zip

@@ -30,7 +30,11 @@ MAPA_PAQUETES = {
     "OpenGL": "PyOpenGL",
     "pyaudio": "pyaudio",
     "ormsgpack": "ormsgpack",
+    "PIL": "Pillow",
 }
+
+# Herramientas de documentación: sus dependencias no son del asistente.
+ARCHIVOS_DEV = {"crear_guia.py"}
 
 # Piezas que deben aparecer en la documentación
 DOCUMENTABLES = {
@@ -57,6 +61,8 @@ def archivos_py():
 def usos_imports():
     usos = {}
     for archivo in archivos_py():
+        if archivo.name in ARCHIVOS_DEV:
+            continue
         try:
             arbol = ast.parse(archivo.read_text(encoding="utf-8", errors="replace"))
         except SyntaxError:

@@ -23,6 +23,10 @@ class HuellaTests(unittest.TestCase):
         datos = {"a.py": 1.0}
         self.assertEqual(recarga.cambios(datos, dict(datos)), [])
 
+    def test_detecta_borrados(self):
+        """Si se borra un archivo también hay que recargar (antes se ignoraba)."""
+        self.assertEqual(recarga.cambios({"a.py": 1.0, "b.py": 2.0}, {"b.py": 2.0}), ["a.py"])
+
 
 class LimiteTests(unittest.TestCase):
     def test_puede_recargar_al_principio(self):

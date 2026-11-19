@@ -39,8 +39,10 @@ def huella(raiz):
 
 
 def cambios(antes, ahora):
-    """Lista de archivos nuevos o modificados."""
-    return sorted(k for k, valor in ahora.items() if antes.get(k) != valor)
+    """Lista de archivos nuevos, modificados o borrados."""
+    cambiados = [k for k, valor in ahora.items() if antes.get(k) != valor]
+    borrados = [k for k in antes if k not in ahora]
+    return sorted(cambiados + borrados)
 
 
 def puede_recargar(historial, ahora=None, maximo=MAX_RECARGAS, ventana=VENTANA_RECARGAS):

@@ -24,8 +24,7 @@ class TelegramTests(unittest.TestCase):
             self.assertEqual(telegram._procesar("abre chrome"), "Abriendo Chrome.")
         self.assertIsNone(cerebro._responder)
 
-    def test_procesar_ignorar_conversa(self):
-        # Por Telegram todo va dirigido a Jarvis: si el cerebro dice "ignorar", se charla.
+    def test_procesar_ignorar_conversa(self):        # Por Telegram todo va dirigido a Jarvis: si el cerebro dice "ignorar", se charla.
         with patch.object(cerebro, "interpretar_orden",
                           return_value={"accion": "ignorar", "parametro": ""}), \
              patch.object(cerebro, "ejecutar_accion", return_value="ignorar"), \
@@ -118,6 +117,19 @@ class NotasDeVozTests(unittest.TestCase):
         with patch.dict(os.environ, {"TELEGRAM_TOKEN": "t", "TELEGRAM_CHAT_ID": "1"}), \
              patch.object(telegram.requests, "get", side_effect=falso_get):
             self.assertEqual(telegram._descargar_archivo("abc"), b"datos-audio")
+
+    def test_pregunta_por_ventanas(self):
+        self.assertTrue(telegram._es_ventanas("¿qué tengo abierto?"))
+        self.assertTrue(telegram._es_ventanas("qué aplicaciones tengo abiertas"))
+        self.assertFalse(telegram._es_ventanas("abre chrome"))
+
+    def test_procesar_ventanas_sin_cerebro(self):
+        """"¿qué tengo abierto?" se contesta al momento, sin llamar a Groq."""
+        with patch.object(telegram, "_es_ventanas", return_value=True), \
+             patch("modulos.control.listar_ventanas", return_value="Tienes 2 ventanas."), \
+             patch.object(cerebro, "interpretar_orden",
+                          side_effect=AssertionError("no debería llamar al cerebro")):
+            self.assertEqual(telegram._procesar("qué tengo abierto"), "Tienes 2 ventanas.")
 
 
 if __name__ == "__main__":

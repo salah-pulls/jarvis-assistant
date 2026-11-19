@@ -26,6 +26,8 @@ DESCRIPCIONES = {
     "portero.py": "el encendido desde el móvil",
     "vigilante.py": "los avisos de aplicaciones",
     "dictado.py": "el dictado",
+    "control.py": "el control del ordenador (ratón y teclado)",
+    "pantalla.py": "la lectura de la pantalla (OCR)",
     "cine.py": "el cine y las carteleras",
     "launchers.py": "los juegos de Steam y Epic",
     "escaner_apps.py": "el escáner de aplicaciones",

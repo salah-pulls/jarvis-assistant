@@ -75,6 +75,23 @@ Acciones posibles:
     No confundir con "recordar" (25): eso es un aviso puntual, no algo de la agenda.
 43. Dictar (escribir lo que voy diciendo en la ventana activa): {"accion": "dictar", "parametro": ""}
     Úsalo si dice "dicta", "modo dictado", "escribe lo que digo". Se termina diciendo "fin".
+44. Ver qué aplicaciones hay abiertas: {"accion": "listar_ventanas", "parametro": ""}
+    Ejemplos: "qué tengo abierto", "qué aplicaciones tengo abiertas", "qué ventanas hay".
+45. Escribir un texto en el ordenador: {"accion": "escribir", "parametro": "<texto exacto>"}
+    Ejemplos: "escribe hola mundo", "escribe en el ordenador: mañana hay reunión".
+    Es distinto de "dictar" (43): aquí escribes tú el texto que hay que poner, no el usuario.
+46. Pulsar una tecla: {"accion": "pulsar", "parametro": "enter" | "tab" | "esc" | "ctrl+s" | "alt+f4"}
+    Ejemplos: "pulsa enter", "pulsa control s", "pulsa tabulador tres veces" -> parametro "tab".
+47. Hacer clic con el ratón: {"accion": "clic", "parametro": "<x>,<y>" | "derecho" | "doble"}
+    Ejemplos: "haz clic en 800, 400", "clic derecho", "doble clic en 500,300".
+48. Traer una ventana al frente: {"accion": "enfocar_ventana", "parametro": "<parte del nombre>"}
+    Ejemplos: "pon chrome delante", "trae el bloc de notas al frente".
+49. Leer la pantalla y pulsar un botón de texto: {"accion": "pulsar_texto", "parametro": "<texto del botón>"}
+    Ejemplos: "dale a play", "pulsa jugar", "pincha en ajustes", "dale a continuar".
+    Usa el texto tal cual lo pondría el botón (play, jugar, ajustes, opciones, continuar).
+    Sirve para juegos y programas que no dejan controlar sus botones por nombre.
+50. Leer lo que pone en la pantalla: {"accion": "leer_pantalla", "parametro": ""}
+    Ejemplos: "léeme lo que pone", "qué pone en pantalla".
 - Si el usuario dice una frase que claramente NO es para ti (ej. "cariño, ¿dónde están las llaves?", "voy a poner la mesa"), devuelve {"accion": "ignorar", "parametro": ""}.
 - NUNCA devuelvas "ignorar" si la frase contiene "Jarvis" o una variante de su nombre: si te ha llamado, es para ti.
 - Ante la duda entre "ignorar" y "conversar", elige SIEMPRE "conversar": es peor quedarse callado que contestar de más.
@@ -487,6 +504,14 @@ def ejecutar_accion(accion, confirmado=False):
         elif tipo == "ventana":
             from modulos import ventanas
             responder(ventanas.ejecutar(parametro))
+
+        elif tipo in ("listar_ventanas", "escribir", "pulsar", "clic", "enfocar_ventana"):
+            from modulos import control
+            responder(control.ejecutar(tipo, parametro))
+
+        elif tipo in ("pulsar_texto", "leer_pantalla"):
+            from modulos import pantalla
+            responder(pantalla.ejecutar(tipo, parametro))
 
         elif tipo == "diagnostico":
             try:

@@ -11,5 +11,9 @@ ephem==4.2.1
 spotipy==2.26.0
 groq==1.7.0
 pyautogui==0.9.54
+# Para leer la pantalla (OCR). Además hace falta el programa Tesseract:
+#   winget install UB-Mannheim.TesseractOCR   (y el idioma: python herramientas/instalar_ocr.py)
+pytesseract==0.3.13
+Pillow==12.3.0
 PyOpenGL>=3.1.9
 PyOpenGL_accelerate>=3.1.9
