@@ -281,6 +281,67 @@ en la ventana que tengas delante**: WhatsApp, Word, el navegador, donde esté el
 - Se termina diciendo **"fin"**, "para" o "basta" (esas palabras no se escriben).
 - Si no puede escribir en la ventana activa, te avisa y para.
 
+## Control del PC (ver lo abierto, escribir y hacer clic)
+
+Funciona **por voz** y **por Telegram** (`modulos/control.py`):
+
+| Le dices | Qué hace |
+|---|---|
+| "¿qué aplicaciones tengo abiertas?" | Lista las ventanas abiertas con su programa |
+| "escribe hola mundo" | Escribe ese texto en la ventana que tengas delante |
+| "pulsa enter" / "pulsa control s" | Pulsa una tecla o combinación |
+| "haz clic en 800, 400" | Mueve el ratón y hace clic ahí |
+| "clic derecho" / "doble clic en 300,200" | Clic derecho o doble |
+| "pon chrome delante" | Trae esa ventana al frente |
+
+Desde el móvil, por Telegram, lo mismo por escrito:
+
+```
+¿qué tengo abierto?
+escribe: mañana no puedo ir
+pulsa enter
+clic derecho en 640, 480
+```
+
+- Escribe **con tildes y eñes** (usa la API de Windows, no el portapapeles).
+- Todo lo que hace queda anotado en `logs/actividad/` (`control: …`).
+- Necesita que **el PC no esté bloqueado** (si está en la pantalla de bloqueo, el teclado y
+  el ratón no llegan a ninguna ventana).
+
+## Leer la pantalla (OCR) y pulsar un botón
+
+> "Jarvis, dale a play" · "Jarvis, léeme lo que pone"
+
+Jarvis hace una captura, **lee el texto** que hay en la ventana de delante y busca lo que le
+pides. Si lo encuentra, mueve el ratón a su centro y hace clic. Funciona con juegos y con
+programas que no dejan controlar sus botones por nombre.
+
+### Instalación (una vez)
+
+```
+winget install UB-Mannheim.TesseractOCR
+pip install -r requirements.txt
+python herramientas/instalar_ocr.py
+```
+
+El último paso comprueba que todo está y descarga el **idioma español** en `tessdata/`
+(no hace falta administrador ni tocar Archivos de programa).
+
+### Cómo se usa
+
+| Le dices | Qué hace |
+|---|---|
+| "dale a jugar" / "pulsa play" | Busca ese texto en pantalla y hace clic |
+| "pulsa ajustes" / "dale a opciones" | Igual, con el texto que diga el botón |
+| "léeme lo que pone" | Lee el texto de la ventana activa y te lo cuenta |
+
+- Lee **solo la ventana activa** (más rápido y más privado que todo el escritorio).
+- Primero a media resolución (~2,5 s); si no encuentra nada, reintenta a tamaño completo.
+- Tolera errores del OCR ("P1ay", "Ajuste5") y tildes.
+- No entiende botones **sin texto** (iconos): para eso están las coordenadas
+  ("haz clic en 800, 400").
+- Con anti-cheat o pantalla completa exclusiva el clic puede no llegar.
+
 ## Agenda (con Google Calendar)
 
 **Ya funciona sin configurar nada**: "apunta al dentista el viernes a las 10" y "¿qué tengo

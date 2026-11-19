@@ -237,6 +237,18 @@
   Ajustes (ventana para cambiar cosas sin tocar código):
       "Jarvis, abre los ajustes"
 
+  Ver y manejar el ordenador:
+      "Jarvis, ¿qué aplicaciones tengo abiertas?"
+      "Jarvis, escribe hola mundo"
+      "Jarvis, pulsa enter"
+      "Jarvis, haz clic en 800, 400"
+      "Jarvis, pon chrome delante"
+
+  Leer la pantalla y pulsar botones (juegos incluidos):
+      "Jarvis, dale a play"
+      "Jarvis, pulsa ajustes"
+      "Jarvis, léeme lo que pone"
+
 
 ----------------------------------------------------------------
   15. COSAS QUE CONVIENE SABER
