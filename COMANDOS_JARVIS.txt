@@ -247,6 +247,8 @@
   Leer la pantalla y pulsar botones (juegos incluidos):
       "Jarvis, dale a play"
       "Jarvis, pulsa ajustes"
+      "Jarvis, pulsa guardar"
+      "Jarvis, ¿qué botones hay?"
       "Jarvis, léeme lo que pone"
 
 

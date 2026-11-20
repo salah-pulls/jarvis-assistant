@@ -293,6 +293,7 @@ Funciona **por voz** y **por Telegram** (`modulos/control.py`):
 | "haz clic en 800, 400" | Mueve el ratón y hace clic ahí |
 | "clic derecho" / "doble clic en 300,200" | Clic derecho o doble |
 | "pon chrome delante" | Trae esa ventana al frente |
+| "pulsa guardar" | Pulsa el botón por su nombre (ver sección siguiente) |
 
 Desde el móvil, por Telegram, lo mismo por escrito:
 
@@ -308,15 +309,19 @@ clic derecho en 640, 480
 - Necesita que **el PC no esté bloqueado** (si está en la pantalla de bloqueo, el teclado y
   el ratón no llegan a ninguna ventana).
 
-## Leer la pantalla (OCR) y pulsar un botón
+## Leer la pantalla y pulsar botones
 
-> "Jarvis, dale a play" · "Jarvis, léeme lo que pone"
+> "Jarvis, dale a play" · "Jarvis, pulsa guardar" · "Jarvis, léeme lo que pone"
 
-Jarvis hace una captura, **lee el texto** que hay en la ventana de delante y busca lo que le
-pides. Si lo encuentra, mueve el ratón a su centro y hace clic. Funciona con juegos y con
-programas que no dejan controlar sus botones por nombre.
+Hay dos caminos y Jarvis prueba los dos en ese orden:
 
-### Instalación (una vez)
+1. **Accesibilidad de Windows** (`modulos/accesibilidad.py`, librería `uiautomation`): busca
+   el botón **por su nombre**, aunque solo se vea un icono. Funciona en programas normales
+   (Chrome, Word, Telegram, el Explorador…) y es exacto e instantáneo.
+2. **OCR** (`modulos/pantalla.py`, Tesseract): lee el texto dibujado en la ventana y hace clic
+   sobre él. Es lo que sirve en **juegos**, donde no hay botones accesibles.
+
+### Instalación del OCR (una vez)
 
 ```
 winget install UB-Mannheim.TesseractOCR
@@ -331,16 +336,17 @@ El último paso comprueba que todo está y descarga el **idioma español** en `t
 
 | Le dices | Qué hace |
 |---|---|
+| "pulsa guardar" / "pulsa aceptar" | Pulsa ese botón por su nombre (iconos incluidos) |
+| "¿qué botones hay?" | Lista los botones de la ventana activa |
 | "dale a jugar" / "pulsa play" | Busca ese texto en pantalla y hace clic |
-| "pulsa ajustes" / "dale a opciones" | Igual, con el texto que diga el botón |
 | "léeme lo que pone" | Lee el texto de la ventana activa y te lo cuenta |
 
-- Lee **solo la ventana activa** (más rápido y más privado que todo el escritorio).
-- Primero a media resolución (~2,5 s); si no encuentra nada, reintenta a tamaño completo.
-- Tolera errores del OCR ("P1ay", "Ajuste5") y tildes.
-- No entiende botones **sin texto** (iconos): para eso están las coordenadas
-  ("haz clic en 800, 400").
-- Con anti-cheat o pantalla completa exclusiva el clic puede no llegar.
+- Captura **solo la ventana activa** (más rápido y más privado que todo el escritorio).
+- Usa `PrintWindow`, que funciona aunque la ventana esté tapada.
+- Si la captura sale en negro (pantalla completa exclusiva), te lo dice: ponlo en ventana.
+- OCR en ~2,5 s; tolera errores ("P1ay", "Ajuste5") y tildes.
+- No entiende botones **sin nombre accesible ni texto** (un icono raro): para eso están las
+  coordenadas ("haz clic en 800, 400").
 
 ## Agenda (con Google Calendar)
 
