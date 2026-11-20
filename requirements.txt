@@ -11,6 +11,8 @@ ephem==4.2.1
 spotipy==2.26.0
 groq==1.7.0
 pyautogui==0.9.54
+# Accesibilidad de Windows: pulsar botones por su nombre (aunque se vean solo como icono)
+uiautomation==2.0.29
 # Para leer la pantalla (OCR). Además hace falta el programa Tesseract:
 #   winget install UB-Mannheim.TesseractOCR   (y el idioma: python herramientas/instalar_ocr.py)
 pytesseract==0.3.13

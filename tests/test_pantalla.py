@@ -115,10 +115,36 @@ class PulsarTests(unittest.TestCase):
             self.assertIn("Tesseract", pantalla.pulsar("play"))
 
 
+class CapturaTests(unittest.TestCase):
+    def test_detecta_captura_negra(self):
+        negra = Image.new("RGB", (50, 50), (0, 0, 0))
+        self.assertTrue(pantalla._es_negra(negra))
+
+    def test_captura_con_contenido_no_es_negra(self):
+        clara = Image.new("RGB", (50, 50), (200, 200, 200))
+        self.assertFalse(pantalla._es_negra(clara))
+
+    def test_si_sale_negra_devuelve_none(self):
+        negra = Image.new("RGB", (50, 50), (0, 0, 0))
+        with patch.object(pantalla, "ventana_activa", return_value=("V", (0, 0, 50, 50))), \
+             patch.object(pantalla, "_capturar_ventana", return_value=None), \
+             patch("pyautogui.screenshot", return_value=negra):
+            imagen, origen = pantalla.captura()
+        self.assertIsNone(imagen)
+
+    def test_usa_printwindow_si_funciona(self):
+        buena = Image.new("RGB", (50, 50), (180, 180, 180))
+        with patch.object(pantalla, "ventana_activa", return_value=("V", (10, 20, 50, 50))), \
+             patch.object(pantalla, "_capturar_ventana", return_value=buena):
+            imagen, origen = pantalla.captura()
+        self.assertEqual(imagen.size, (50, 50))
+        self.assertEqual(origen, (10, 20))
+
+
 class LeerTests(unittest.TestCase):
     def test_junta_las_lineas(self):
         with patch.object(pantalla, "_motor", return_value=_MotorFalso(PALABRAS)), \
-             patch.object(pantalla, "_captura", return_value=(_imagen(), (0, 0))):
+             patch.object(pantalla, "captura", return_value=(_imagen(), (0, 0))):
             texto = pantalla.leer()
         self.assertIn("Jugar", texto)
         self.assertIn("Nueva partida", texto)

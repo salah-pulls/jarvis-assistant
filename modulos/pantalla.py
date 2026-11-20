@@ -90,11 +90,82 @@ def ventana_activa():
         return "", None
 
 
-def _captura(region=None):
-    """(imagen, (x, y)) de la zona pedida.
+def _es_negra(imagen):
+    """True si la captura salió en negro (pasa con la pantalla completa exclusiva)."""
+    try:
+        minimo, maximo = imagen.convert("L").getextrema()
+        return maximo <= 8
+    except Exception:  # noqa: BLE001
+        return False
 
-    region=None -> ventana activa; "pantalla" -> todo el escritorio;
-    (x, y, ancho, alto) -> esa zona.
+
+def _capturar_ventana(hwnd, rect):
+    """Intenta capturar la ventana con PrintWindow (funciona aunque esté tapada)."""
+    try:
+        import ctypes
+        from ctypes import wintypes
+
+        from PIL import Image
+
+        user32 = ctypes.WinDLL("user32", use_last_error=True)
+        gdi32 = ctypes.WinDLL("gdi32", use_last_error=True)
+
+        ancho, alto = rect[2], rect[3]
+        if ancho <= 0 or alto <= 0:
+            return None
+
+        hdc = user32.GetWindowDC(hwnd)
+        if not hdc:
+            return None
+        memoria = gdi32.CreateCompatibleDC(hdc)
+        mapa = gdi32.CreateCompatibleBitmap(hdc, ancho, alto)
+        anterior = gdi32.SelectObject(memoria, mapa)
+        try:
+            # 2 = PW_RENDERFULLCONTENT (incluye lo dibujado por la GPU)
+            if not user32.PrintWindow(hwnd, memoria, 2):
+                return None
+
+            class _BITMAPINFOHEADER(ctypes.Structure):
+                _fields_ = [("biSize", wintypes.DWORD), ("biWidth", wintypes.LONG),
+                            ("biHeight", wintypes.LONG), ("biPlanes", wintypes.WORD),
+                            ("biBitCount", wintypes.WORD),
+                            ("biCompression", wintypes.DWORD),
+                            ("biSizeImage", wintypes.DWORD),
+                            ("biXPelsPerMeter", wintypes.LONG),
+                            ("biYPelsPerMeter", wintypes.LONG),
+                            ("biClrUsed", wintypes.DWORD),
+                            ("biClrImportant", wintypes.DWORD)]
+
+            cabecera = _BITMAPINFOHEADER()
+            cabecera.biSize = ctypes.sizeof(_BITMAPINFOHEADER)
+            cabecera.biWidth = ancho
+            cabecera.biHeight = -alto  # negativo = de arriba abajo
+            cabecera.biPlanes = 1
+            cabecera.biBitCount = 32
+            cabecera.biCompression = 0  # BI_RGB
+
+            tamano = ancho * alto * 4
+            bufer = ctypes.create_string_buffer(tamano)
+            copiado = gdi32.GetDIBits(memoria, mapa, 0, alto, bufer,
+                                      ctypes.byref(cabecera), 0)
+            if copiado == 0:
+                return None
+            return Image.frombuffer("RGB", (ancho, alto), bufer, "raw", "BGRX", 0, 1)
+        finally:
+            gdi32.SelectObject(memoria, anterior)
+            gdi32.DeleteObject(mapa)
+            gdi32.DeleteDC(memoria)
+            user32.ReleaseDC(hwnd, hdc)
+    except Exception as e:  # noqa: BLE001
+        print(f"[pantalla] PrintWindow no sirvió: {e}")
+        return None
+
+
+def captura(region=None):
+    """Imagen de la ventana activa (por defecto) o de una zona concreta.
+
+    Con ``region="pantalla"`` captura todo el escritorio. Devuelve None si no hay forma
+    (por ejemplo, un juego en pantalla completa exclusiva).
     """
     origen = (0, 0)
     if region == "pantalla":
@@ -107,13 +178,34 @@ def _captura(region=None):
     elif isinstance(region, tuple) and len(region) == 4:
         origen = (region[0], region[1])
 
+    # 1) PrintWindow: vale incluso si la ventana está tapada por otra
+    hwnd = None
+    try:
+        import ctypes
+
+        user32 = ctypes.WinDLL("user32", use_last_error=True)
+        hwnd = user32.GetForegroundWindow()
+    except Exception:  # noqa: BLE001
+        hwnd = None
+
+    if hwnd and region is not None:
+        imagen = _capturar_ventana(hwnd, region)
+        if imagen is not None and not _es_negra(imagen):
+            return imagen, origen
+
+    # 2) Captura normal del escritorio
     try:
         import pyautogui
         imagen = pyautogui.screenshot(region=region)
-        return imagen, origen
     except Exception as e:  # noqa: BLE001
         print(f"[pantalla] no pude capturar: {e}")
         return None, origen
+
+    if _es_negra(imagen):
+        print("[pantalla] la captura salió en negro (pantalla completa exclusiva).")
+        diagnostico.anotar("ocr: captura en negro (¿pantalla completa exclusiva?)")
+        return None, origen
+    return imagen, origen
 
 
 def _datos(imagen, origen=(0, 0), escala=1.0):
@@ -148,7 +240,7 @@ def _datos(imagen, origen=(0, 0), escala=1.0):
 
 
 def _detectar(region=None, escala=1.0):
-    imagen, origen = _captura(region)
+    imagen, origen = captura(region)
     if imagen is None:
         return []
     if escala != 1.0:

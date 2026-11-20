@@ -1,4 +1,11 @@
-"""Genera la guía de instalación de JarvisAssistant para otro PC (DOCX)."""
+"""Genera la guía de instalación de JarvisAssistant para otro PC (DOCX).
+
+Herramienta de documentación: necesita python-docx y el intérprete del entorno de trabajo,
+no las dependencias del asistente.
+
+    pip install python-docx
+    python herramientas/crear_guia.py
+"""
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.shared import Pt, RGBColor
@@ -155,23 +162,31 @@ def main():
     )
 
     # ---------------------------------------------------------------- 7
-    titulo(documento, "7. Leer la pantalla (OCR)", 1)
+    titulo(documento, "7. Leer la pantalla y pulsar botones", 1)
     documento.add_paragraph(
-        "Sirve para decir «Jarvis, dale a play» o «léeme lo que pone» en un juego o en "
-        "cualquier programa. Necesita dos cosas:"
+        "Sirve para decir «Jarvis, pulsa guardar» o «Jarvis, dale a play». Se usan dos "
+        "caminos, en este orden:"
     )
+    for linea in [
+        "Accesibilidad de Windows: busca el botón por su nombre (aunque solo se vea un "
+        "icono). Exacto e instantáneo en programas normales.",
+        "OCR (leer el texto de la pantalla): para juegos y programas sin botones accesibles.",
+    ]:
+        documento.add_paragraph(linea, style="List Bullet")
+    documento.add_paragraph("Para el OCR hacen falta estas órdenes (una vez):")
     codigo(documento, "winget install UB-Mannheim.TesseractOCR\n"
                       "pip install -r requirements.txt\n"
                       "python herramientas/instalar_ocr.py")
     documento.add_paragraph(
         "El último paso descarga el idioma español en la carpeta tessdata/ (sin permisos de "
-        "administrador). Con eso ya busca el texto del botón y hace clic en su centro."
+        "administrador)."
     )
     for linea in [
         "Lee solo la ventana activa: más rápido y más privado.",
-        "Tarda entre 2 y 4 segundos por lectura.",
-        "No entiende botones sin texto (solo iconos).",
-        "Si el juego tiene anti-cheat, el clic puede no llegar.",
+        "OCR: 2-3 segundos por lectura; la accesibilidad es instantánea.",
+        "Si la captura sale en negro (pantalla completa exclusiva), avisa: pon el juego en "
+        "ventana o sin bordes.",
+        "Botones sin nombre ni texto: se usan coordenadas («haz clic en 800, 400»).",
     ]:
         documento.add_paragraph(linea, style="List Bullet")
 
@@ -182,6 +197,8 @@ def main():
         ["escribe hola mundo", "Escribe en la ventana activa (con tildes)"],
         ["pulsa enter / pulsa control s", "Pulsa una tecla o combinación"],
         ["haz clic en 800, 400", "Mueve el ratón y hace clic ahí"],
+        ["pulsa guardar", "Pulsa un botón por su nombre (iconos incluidos)"],
+        ["¿qué botones hay?", "Lista los botones de la ventana activa"],
         ["pon chrome delante", "Trae esa ventana al frente"],
     ])
     documento.add_paragraph(
@@ -237,6 +254,7 @@ def main():
         ["Dice «no te he entendido»", "Habla más claro o añade «Jarvis» al principio."],
         ["No abre un programa", "python herramientas/escaner_apps.py"],
         ["No lee la pantalla", "python herramientas/instalar_ocr.py"],
+        ["No pulsa un botón", "Prueba «léeme lo que pone» para ver si el OCR lee esa zona."],
         ["Se cierra solo", "Mira logs/fallos/; desactiva ORBE_REACCIONA_AUDIO."],
     ])
 

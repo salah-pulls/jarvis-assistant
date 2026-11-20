@@ -123,12 +123,35 @@ def revisar_prompt():
 
 
 def revisar_tests():
+    """Qué módulos usa (importa) algún test, sin depender del nombre del archivo."""
     modulos = {a.stem for a in (RAIZ / "modulos").glob("*.py") if a.stem != "__init__"}
     herramientas = {a.stem for a in (RAIZ / "herramientas").glob("*.py")}
-    cubiertos = {a.stem[len("test_"):] for a in (RAIZ / "tests").glob("test_*.py")}
-    sin_tests = sorted((modulos | herramientas) - cubiertos)
+    alcanzados = set()
+    archivos_test = list((RAIZ / "tests").glob("test_*.py"))
+
+    for archivo in archivos_test:
+        try:
+            arbol = ast.parse(archivo.read_text(encoding="utf-8", errors="replace"))
+        except SyntaxError:
+            continue
+        for nodo in ast.walk(arbol):
+            if isinstance(nodo, ast.ImportFrom) and nodo.module:
+                partes = nodo.module.split(".")
+                if partes[0] in ("modulos", "herramientas") and len(partes) >= 2:
+                    alcanzados.add(partes[1])
+                for alias in nodo.names:
+                    alcanzados.add(alias.name)
+            elif isinstance(nodo, ast.Import):
+                for alias in nodo.names:
+                    partes = alias.name.split(".")
+                    if partes[0] in ("modulos", "herramientas") and len(partes) >= 2:
+                        alcanzados.add(partes[1])
+
+    sin_tests = sorted((modulos | herramientas) - alcanzados
+                       - {Path(nombre).stem for nombre in ARCHIVOS_DEV})
     print("\n4) TESTS")
-    print(f"   {len(cubiertos)} archivos de test; sin test propio:", ", ".join(sin_tests) or "(nada)")
+    print(f"   {len(archivos_test)} archivos de test; sin test que los use:",
+          ", ".join(sin_tests) or "(nada)")
     return sin_tests
 
 

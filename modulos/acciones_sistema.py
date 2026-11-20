@@ -4,6 +4,7 @@ import json
 import os
 import re
 import subprocess
+import unicodedata
 import webbrowser
 from urllib.parse import quote_plus
 
@@ -104,8 +105,11 @@ def _abrir_app_id(app_id, nombre_real, tipo="shell"):
 
 
 def _plano(texto):
-    """Texto sin espacios ni signos, para comparar 'rocket league' con 'rocketleague'."""
-    return re.sub(r"[^a-z0-9]+", "", (texto or "").lower())
+    """Texto sin espacios, tildes ni signos: 'Música' y 'musica' cuentan igual."""
+    limpio = unicodedata.normalize("NFKD", (texto or "").lower())
+    limpio = "".join(caracter for caracter in limpio
+                     if not unicodedata.combining(caracter))
+    return re.sub(r"[^a-z0-9]+", "", limpio)
 
 
 def abrir_app(nombre):

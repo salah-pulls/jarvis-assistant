@@ -92,6 +92,12 @@ Acciones posibles:
     Sirve para juegos y programas que no dejan controlar sus botones por nombre.
 50. Leer lo que pone en la pantalla: {"accion": "leer_pantalla", "parametro": ""}
     Ejemplos: "léeme lo que pone", "qué pone en pantalla".
+51. Pulsar un botón por su nombre (aunque solo se vea un icono): {"accion": "pulsar_boton", "parametro": "<nombre del botón>"}
+    Ejemplos: "pulsa guardar", "pulsa aceptar", "pulsa el botón de ajustes", "pulsa play".
+    Prueba primero la accesibilidad de Windows (programas normales) y, si no lo encuentra,
+    lo busca leyendo la pantalla (juegos).
+52. Ver qué botones hay en la ventana: {"accion": "listar_botones", "parametro": ""}
+    Ejemplos: "¿qué botones hay?", "qué puedo pulsar aquí".
 - Si el usuario dice una frase que claramente NO es para ti (ej. "cariño, ¿dónde están las llaves?", "voy a poner la mesa"), devuelve {"accion": "ignorar", "parametro": ""}.
 - NUNCA devuelvas "ignorar" si la frase contiene "Jarvis" o una variante de su nombre: si te ha llamado, es para ti.
 - Ante la duda entre "ignorar" y "conversar", elige SIEMPRE "conversar": es peor quedarse callado que contestar de más.
@@ -512,6 +518,18 @@ def ejecutar_accion(accion, confirmado=False):
         elif tipo in ("pulsar_texto", "leer_pantalla"):
             from modulos import pantalla
             responder(pantalla.ejecutar(tipo, parametro))
+
+        elif tipo in ("pulsar_boton", "listar_botones"):
+            from modulos import accesibilidad, pantalla
+
+            if tipo == "listar_botones":
+                respuesta = accesibilidad.listar()
+                responder(respuesta or pantalla.leer_en_voz())
+            else:
+                # 1) accesibilidad (botones con nombre, aunque sean iconos)
+                respuesta = accesibilidad.pulsar(parametro)
+                # 2) si no está ahí (juegos), leer la pantalla y pulsar el texto
+                responder(respuesta or pantalla.pulsar(parametro))
 
         elif tipo == "diagnostico":
             try:
