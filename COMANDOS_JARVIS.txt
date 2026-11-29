@@ -251,6 +251,16 @@
       "Jarvis, ¿qué botones hay?"
       "Jarvis, léeme lo que pone"
 
+  Rutinas propias (se enseñan una vez):
+      "Jarvis, modo trabajo"      → VS Code, Chrome, Discord, DeepSeek y playlist Alfa
+      "Jarvis, modo juego"        → Steam, Discord, Chrome y playlist Alfa
+      "Jarvis, buenas noches"     → volumen al 20 y pausa la música
+
+      Para crear una nueva:
+      "Jarvis, cuando diga modo estudiar, abre Chrome y pon música lo-fi"
+      "Jarvis, ¿qué órdenes tengo?"
+      "Jarvis, borra la orden modo estudiar"
+
   Cocina:
       "Jarvis, ¿cómo se hace la carbonara?"
       "Jarvis, ¿qué cocino con huevos y patatas?"

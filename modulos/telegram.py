@@ -231,15 +231,22 @@ def _procesar(texto):
                 accion = {"accion": "listar_ventanas"}
                 respuestas.append(control.listar_ventanas())
             else:
-                accion = cerebro.interpretar_orden(texto)
-                # Desde el móvil ya lo pides tú por escrito: no hace falta preguntar otra vez
-                # (era lo que pasaba con "cierra chrome" por Telegram).
-                resultado = cerebro.ejecutar_accion(accion, confirmado=True)
-                if resultado == "salir":
-                    # El apagado real lo hace el bucle de voz al ver esta señal (cierre limpio).
-                    pedir_salida()
-                    respuestas.clear()  # que no lleguen dos mensajes seguidos
-                    respuestas.append("Apagando Jarvis en el PC. Hasta luego.")
+                # ¿Es una de sus órdenes propias ("modo trabajo")? Se ejecuta igual que por voz.
+                from modulos import ordenes
+                propia = ordenes.ejecutar_por_nombre(texto)
+                if propia:
+                    accion = {"accion": "usar_orden"}
+                    respuestas.append(propia)
+                else:
+                    accion = cerebro.interpretar_orden(texto)
+                    # Desde el móvil ya lo pides tú por escrito: no hace falta preguntar otra vez
+                    # (era lo que pasaba con "cierra chrome" por Telegram).
+                    resultado = cerebro.ejecutar_accion(accion, confirmado=True)
+                    if resultado == "salir":
+                        # El apagado real lo hace el bucle de voz al ver esta señal (cierre limpio).
+                        pedir_salida()
+                        respuestas.clear()  # que no lleguen dos mensajes seguidos
+                        respuestas.append("Apagando Jarvis en el PC. Hasta luego.")
         except Exception as e:  # noqa: BLE001
             respuestas.append(f"Ha fallado: {e}")
         finally:

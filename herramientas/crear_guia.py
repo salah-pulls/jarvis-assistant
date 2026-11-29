@@ -239,9 +239,14 @@ def main():
         "«Jarvis, dale a play»",
         "«Jarvis, ¿cómo se hace la carbonara?»",
         "«Jarvis, dónde puedo ver Dune»",
+        "«Jarvis, modo trabajo»",
         "«Jarvis, apágate»",
     ]:
         documento.add_paragraph(ejemplo, style="List Bullet")
+    documento.add_paragraph(
+        "Y puedes enseñarle tus propias rutinas: «Jarvis, cuando diga modo trabajo, abre "
+        "Chrome, Discord y pon la playlist Alfa». Luego basta con decir «modo trabajo»."
+    )
     tabla(documento, ["Atajo", "Qué hace"], [
         ["Ctrl + Shift + J", "Mostrar u ocultar el orbe"],
         ["Ctrl + Shift + S", "Callarlo al instante"],

@@ -348,6 +348,30 @@ El último paso comprueba que todo está y descarga el **idioma español** en `t
 - No entiende botones **sin nombre accesible ni texto** (un icono raro): para eso están las
   coordenadas ("haz clic en 800, 400").
 
+## Órdenes propias (rutinas)
+
+Puedes enseñarle tus propias frases y que haga varias cosas de golpe:
+
+```
+"Jarvis, cuando diga modo trabajo, abre Visual Studio Code, Chrome, Discord
+ y DeepSeek Harness y pon la playlist Alfa"
+```
+
+A partir de ahí:
+
+```
+"Jarvis, modo trabajo"   → abre las cuatro apps y pone la playlist
+"Jarvis, modo juego"     → Steam, Discord, Chrome y la playlist Alfa
+"Jarvis, buenas noches"  → volumen al 20 y pausa la música
+```
+
+- Se guardan en `datos/ordenes.json`.
+- Se ejecutan **por voz y por Telegram** (escribe "modo trabajo" al bot).
+- Verlas: *"¿qué órdenes tengo?"*. Borrar: *"borra la orden modo trabajo"*.
+- Dentro de una rutina **no pregunta** confirmación (así lo pediste): puede cerrar apps
+  o cambiar el volumen directamente.
+- Si una acción falla, sigue con las demás y te cuenta lo que sí hizo.
+
 ## Recetas de cocina
 
 > "Jarvis, ¿cómo se hace la carbonara?" · "Jarvis, ¿qué cocino con huevos y patatas?"

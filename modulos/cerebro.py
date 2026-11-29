@@ -106,6 +106,14 @@ Acciones posibles:
     Ejemplos: "cómo se hace la carbonara", "receta de tarta de queso".
 56. Receta con lo que tengo en casa: {"accion": "receta_con", "parametro": "<ingredientes>"}
     Ejemplos: "qué puedo cocinar con huevos y patatas", "cocina algo con arroz y pollo".
+57. Enseñarle una orden propia: {"accion": "crear_orden", "parametro": "<la frase completa tal cual>"}
+    Ejemplos: "cuando diga modo trabajo, abre Chrome y Discord";
+    "cuando diga modo cine abre netflix y baja el volumen".
+    Copia la frase entera del usuario en parametro: Jarvis la interpreta y la guarda.
+58. Ver las órdenes propias: {"accion": "listar_ordenes", "parametro": ""}
+    Ejemplos: "qué órdenes tengo", "mis rutinas".
+59. Borrar una orden propia: {"accion": "borrar_orden", "parametro": "<nombre>"}
+    Ejemplos: "borra la orden modo trabajo".
 - Si el usuario dice una frase que claramente NO es para ti (ej. "cariño, ¿dónde están las llaves?", "voy a poner la mesa"), devuelve {"accion": "ignorar", "parametro": ""}.
 - NUNCA devuelvas "ignorar" si la frase contiene "Jarvis" o una variante de su nombre: si te ha llamado, es para ti.
 - Ante la duda entre "ignorar" y "conversar", elige SIEMPRE "conversar": es peor quedarse callado que contestar de más.
@@ -550,6 +558,10 @@ def ejecutar_accion(accion, confirmado=False):
         elif tipo in ("receta", "receta_con", "recetario"):
             from modulos import recetas
             responder(recetas.ejecutar(tipo, parametro))
+
+        elif tipo in ("crear_orden", "listar_ordenes", "borrar_orden", "usar_orden"):
+            from modulos import ordenes
+            responder(ordenes.ejecutar_accion(tipo, parametro))
 
         elif tipo == "diagnostico":
             try:

@@ -30,6 +30,7 @@ DESCRIPCIONES = {
     "pantalla.py": "la lectura de la pantalla (OCR)",
     "accesibilidad.py": "los botones por accesibilidad",
     "recetas.py": "las recetas de cocina",
+    "ordenes.py": "las órdenes propias (rutinas)",
     "cine.py": "el cine y las carteleras",
     "launchers.py": "los juegos de Steam y Epic",
     "escaner_apps.py": "el escáner de aplicaciones",

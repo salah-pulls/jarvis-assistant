@@ -11,7 +11,7 @@ import speech_recognition as sr
 
 from config import settings
 from jarvis_orb import OrbState, OrbUI
-from modulos import actualizacion, diagnostico, nivel_audio, recarga, tts
+from modulos import actualizacion, diagnostico, nivel_audio, ordenes, recarga, tts
 from modulos.cerebro import ejecutar_accion, interpretar_orden
 from modulos.texto import (contiene_wake_word, es_afirmacion, es_solo_wake_word,
                            normalizar as _normalizar)
@@ -644,6 +644,18 @@ def escuchar_continuamente():
                         continue
 
                     _estado(orbe, OrbState.THINKING)  # El orbe se pone morado al pensar
+
+                    # 1) ¿Es una orden propia ("modo trabajo")? Se ejecuta sin preguntar.
+                    try:
+                        orden = ordenes.ejecutar_por_nombre(texto)
+                    except Exception as e:  # noqa: BLE001
+                        print(f"[órdenes] fallo: {e}")
+                        orden = None
+                    if orden:
+                        diagnostico.anotar(f"orden propia: {texto}")
+                        decir(orden)
+                        _estado(orbe, OrbState.IDLE)
+                        continue
 
                     accion = interpretar_orden(texto, modo_charla=modo_charla_forzado)
                     print(accion)
