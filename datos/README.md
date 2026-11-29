@@ -16,6 +16,7 @@ Aquí viven los archivos que Jarvis lee y escribe. Puedes editarlos a mano con c
 | `latido.txt` | Marca de "sigo vivo" que escribe Jarvis; la usa el portero. |
 | `cerrado.txt` | Marca del último cierre limpio (para no resucitarlo cuando se lo pides). |
 | `actualizacion.json` | Qué cambió en la última recarga automática, para decirlo al arrancar. |
+| `recetas.json` | Recetas ya consultadas, para no volver a pedirlas al modelo. |
 | `_audio/` | Audios temporales, solo si el sistema no deja usar la carpeta temporal. |
 | `recordatorios.json` | Recordatorios pendientes (qué y cuándo). |
 

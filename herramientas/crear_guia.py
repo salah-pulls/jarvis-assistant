@@ -237,6 +237,8 @@ def main():
         "«Jarvis, apunta al dentista el viernes a las 10»",
         "«Jarvis, resumen del día»",
         "«Jarvis, dale a play»",
+        "«Jarvis, ¿cómo se hace la carbonara?»",
+        "«Jarvis, dónde puedo ver Dune»",
         "«Jarvis, apágate»",
     ]:
         documento.add_paragraph(ejemplo, style="List Bullet")

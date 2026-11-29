@@ -251,6 +251,15 @@
       "Jarvis, ¿qué botones hay?"
       "Jarvis, léeme lo que pone"
 
+  Cocina:
+      "Jarvis, ¿cómo se hace la carbonara?"
+      "Jarvis, ¿qué cocino con huevos y patatas?"
+
+  Series y plataformas (si hay clave de TMDB):
+      "Jarvis, de qué va Severance"
+      "Jarvis, dónde puedo ver Dune"
+      "Jarvis, en qué plataforma está The Bear"
+
 
 ----------------------------------------------------------------
   15. COSAS QUE CONVIENE SABER

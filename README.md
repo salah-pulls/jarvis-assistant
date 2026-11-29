@@ -348,6 +348,34 @@ El último paso comprueba que todo está y descarga el **idioma español** en `t
 - No entiende botones **sin nombre accesible ni texto** (un icono raro): para eso están las
   coordenadas ("haz clic en 800, 400").
 
+## Recetas de cocina
+
+> "Jarvis, ¿cómo se hace la carbonara?" · "Jarvis, ¿qué cocino con huevos y patatas?"
+
+Jarvis pide la receta al modelo en **JSON** (ingredientes con cantidades + pasos cortos +
+un consejo) y te la cuenta en voz alta sin listas raras:
+
+> *"Tortilla de patatas. Ingredientes: 2 patatas medianas; 1 cebolla; 4 huevos; aceite de
+> oliva; sal. Pasos: 1) Freír las patatas y la cebolla…"*
+
+- Cada receta se **guarda** en `datos/recetas.json`: la segunda vez es instantánea.
+- Si el modelo falla, lo dice en vez de inventarse los pasos.
+- "¿Qué puedo cocinar con X?" busca un plato con esos ingredientes.
+
+## Series y dónde ver (con TMDB)
+
+Con la clave gratis de TMDB en el `.env` (`TMDB_API_KEY`):
+
+| Le dices | Qué hace |
+|---|---|
+| "dónde puedo ver Dune" | Busca la **película** y dice en qué plataformas está (España) |
+| "en qué plataforma está Severance" | Si no es película, la busca como **serie** |
+| "de qué va Severance" | Ficha de serie: año, nota, temporadas, sinopsis |
+| "recomiéndame una comedia" | Sugerencias populares |
+
+Sin clave, Jarvis te lo dice y sigue funcionando lo demás (carteleras de tus cines,
+fichas por Wikipedia).
+
 ## Agenda (con Google Calendar)
 
 **Ya funciona sin configurar nada**: "apunta al dentista el viernes a las 10" y "¿qué tengo

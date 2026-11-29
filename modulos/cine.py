@@ -137,11 +137,11 @@ def ficha(titulo, con_plataformas=True):
     return ". ".join(p.rstrip(".") for p in partes) + "."
 
 
-def donde_ver(id_pelicula):
-    """Plataformas (España) donde está disponible una película de TMDB."""
-    if not hay_tmdb() or not id_pelicula:
+def _plataformas(ruta_id, tipo="movie"):
+    """Nombres de plataformas (España) de una película o serie de TMDB."""
+    if not hay_tmdb() or not ruta_id:
         return []
-    datos = _tmdb(f"/movie/{id_pelicula}/watch/providers")
+    datos = _tmdb(f"/{tipo}/{ruta_id}/watch/providers")
     if not datos:
         return []
     españa = (datos.get("results") or {}).get("ES") or {}
@@ -152,6 +152,80 @@ def donde_ver(id_pelicula):
             if nombre and nombre not in nombres:
                 nombres.append(nombre)
     return nombres[:5]
+
+
+def donde_ver(id_pelicula):
+    """Plataformas (España) donde está disponible una película de TMDB."""
+    return _plataformas(id_pelicula, "movie")
+
+
+def _ficha_de(titulo, tipo, con_plataformas, sin_clave):
+    """Parte común de película y serie: buscar en TMDB y montar la frase."""
+    if not hay_tmdb():
+        datos = _wikipedia(titulo)
+        if not datos:
+            return sin_clave.format(titulo=titulo)
+        return f"{datos['titulo']}: {datos['sinopsis']}"
+
+    busqueda = _tmdb(f"/search/{tipo}", query=titulo, page=1)
+    if not busqueda or not busqueda.get("results"):
+        datos = _wikipedia(titulo)
+        if datos:
+            return f"{datos['titulo']}: {datos['sinopsis']}"
+        return sin_clave.format(titulo=titulo)
+
+    ficha_tmdb = busqueda["results"][0]
+    nombre = ficha_tmdb.get("title") or ficha_tmdb.get("name") or "?"
+    fecha = ficha_tmdb.get("release_date") or ficha_tmdb.get("first_air_date") or ""
+    partes = [f"{nombre} ({str(fecha)[:4]})"]
+    nota = ficha_tmdb.get("vote_average")
+    if nota:
+        partes.append(f"nota {float(nota):.1f} sobre 10")
+    if tipo == "tv" and ficha_tmdb.get("number_of_seasons"):
+        temporadas = ficha_tmdb["number_of_seasons"]
+        partes.append(f"{temporadas} temporada{'s' if temporadas != 1 else ''}")
+    sinopsis = _limpiar(ficha_tmdb.get("overview"), 400)
+    if sinopsis:
+        partes.append(sinopsis)
+
+    if con_plataformas:
+        plataformas = _plataformas(ficha_tmdb.get("id"), tipo)
+        if plataformas:
+            partes.append("Se puede ver en " + ", ".join(plataformas) + ".")
+
+    return ". ".join(p.rstrip(".") for p in partes) + "."
+
+
+def ficha_serie(titulo, con_plataformas=True):
+    """'De qué va X' cuando X es una serie."""
+    titulo = (titulo or "").strip()
+    if not titulo:
+        return "¿De qué serie me hablas?"
+    return _ficha_de(titulo, "tv", con_plataformas, "No encuentro la serie {titulo}.")
+
+
+def donde_puedo_ver(titulo):
+    """Dónde está disponible X, sea película o serie."""
+    titulo = (titulo or "").strip()
+    if not titulo:
+        return "¿De qué película o serie me hablas?"
+    if not hay_tmdb():
+        return ("Para decirte dónde verlo necesito la clave gratis de TMDB "
+                "(themoviedb.org). Sin ella puedo contarte de qué va.")
+
+    for tipo, etiqueta in (("movie", "película"), ("tv", "serie")):
+        busqueda = _tmdb(f"/search/{tipo}", query=titulo, page=1)
+        resultados = (busqueda or {}).get("results") or []
+        if not resultados:
+            continue
+        encontrado = resultados[0]
+        nombre = encontrado.get("title") or encontrado.get("name") or titulo
+        plataformas = _plataformas(encontrado.get("id"), tipo)
+        if not plataformas:
+            return f"{nombre} ({etiqueta}) no está en ninguna plataforma de España ahora mismo."
+        return f"{nombre} ({etiqueta}) se puede ver en " + ", ".join(plataformas) + "."
+
+    return f"No encuentro {titulo} ni como película ni como serie."
 
 
 def recomendar(genero=""):

@@ -98,6 +98,14 @@ Acciones posibles:
     lo busca leyendo la pantalla (juegos).
 52. Ver qué botones hay en la ventana: {"accion": "listar_botones", "parametro": ""}
     Ejemplos: "¿qué botones hay?", "qué puedo pulsar aquí".
+53. Ficha de una serie ("de qué va X" si es una serie): {"accion": "serie", "parametro": "<título>"}
+    Ejemplos: "de qué va The Bear", "cómo es la serie Severance".
+54. Dónde ver una película o serie: {"accion": "donde_ver", "parametro": "<título>"}
+    Ejemplos: "dónde puedo ver Dune", "en qué plataforma está Severance".
+55. Receta de cocina con ingredientes y pasos: {"accion": "receta", "parametro": "<plato>"}
+    Ejemplos: "cómo se hace la carbonara", "receta de tarta de queso".
+56. Receta con lo que tengo en casa: {"accion": "receta_con", "parametro": "<ingredientes>"}
+    Ejemplos: "qué puedo cocinar con huevos y patatas", "cocina algo con arroz y pollo".
 - Si el usuario dice una frase que claramente NO es para ti (ej. "cariño, ¿dónde están las llaves?", "voy a poner la mesa"), devuelve {"accion": "ignorar", "parametro": ""}.
 - NUNCA devuelvas "ignorar" si la frase contiene "Jarvis" o una variante de su nombre: si te ha llamado, es para ti.
 - Ante la duda entre "ignorar" y "conversar", elige SIEMPRE "conversar": es peor quedarse callado que contestar de más.
@@ -530,6 +538,18 @@ def ejecutar_accion(accion, confirmado=False):
                 respuesta = accesibilidad.pulsar(parametro)
                 # 2) si no está ahí (juegos), leer la pantalla y pulsar el texto
                 responder(respuesta or pantalla.pulsar(parametro))
+
+        elif tipo == "serie":
+            from modulos import cine
+            responder(cine.ficha_serie(parametro))
+
+        elif tipo == "donde_ver":
+            from modulos import cine
+            responder(cine.donde_puedo_ver(parametro))
+
+        elif tipo in ("receta", "receta_con", "recetario"):
+            from modulos import recetas
+            responder(recetas.ejecutar(tipo, parametro))
 
         elif tipo == "diagnostico":
             try:
