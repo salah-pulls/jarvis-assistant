@@ -79,6 +79,8 @@ GRUPOS = [
         ("RECARGA_AUTOMATICA", "Reiniciarse solo al cambiar el código", "bool", None),
         ("AVISO_ACTUALIZACION", "Avisar en voz alta de las actualizaciones", "bool", None),
         ("BRIEFING_AL_ARRANCAR", "Contar el día al encenderse", "bool", None),
+        ("CORREO_ACTIVADO", "Leer el correo (no leídos)", "bool", None),
+        ("CORREO_BRIEFING", "Incluir correos en el resumen del día", "bool", None),
         ("VOLUMEN_PASO", "Cuánto sube/baja el volumen (%)", "int", (1, 50)),
         ("CONVERSACION_MAX_TOKENS", "Tokens máximos por respuesta", "int", (100, 2000)),
         ("RECORDATORIO_POR_DEFECTO_MIN", "Minutos si no se entiende la hora", "int", (1, 60)),

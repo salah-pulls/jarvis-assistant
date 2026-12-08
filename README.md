@@ -348,6 +348,30 @@ El último paso comprueba que todo está y descarga el **idioma español** en `t
 - No entiende botones **sin nombre accesible ni texto** (un icono raro): para eso están las
   coordenadas ("haz clic en 800, 400").
 
+## Correo (resumen de no leídos)
+
+> "Jarvis, ¿tengo correos?" · "Jarvis, algo importante en el correo?" · "Jarvis, busca el correo de la factura"
+
+Lee los **no leídos** por IMAP (sin marcar nada como leído) y te cuenta primero los importantes:
+facturas, bancos, pedidos, citas, seguridad… Los remitentes que tú quieras se añaden en
+`CORREO_VIP` dentro de `config/settings.py`.
+
+### Configuración (5 minutos, Gmail)
+
+1. Cuenta de Google → **Seguridad** → activa la **verificación en dos pasos** (hace falta).
+2. En **Contraseñas de aplicaciones** crea una (nombre: "Jarvis") y copia las 16 letras.
+3. En el `.env`:
+   ```
+   EMAIL_DIRECCION=tucorreo@gmail.com
+   EMAIL_APP_PASSWORD=abcd efgh ijkl mnop
+   EMAIL_IMAP=imap.gmail.com
+   ```
+4. Prueba: *"Jarvis, ¿tengo correos?"*.
+
+- Solo **lee**: nunca borra, mueve ni marca como leído.
+- El resumen del día incluye *"3 correos sin leer"* (se apaga con `CORREO_BRIEFING = False`).
+- Otros proveedores: cambia `EMAIL_IMAP` (p. ej. `imap.outlook.com`).
+
 ## Órdenes propias (rutinas)
 
 Puedes enseñarle tus propias frases y que haga varias cosas de golpe:

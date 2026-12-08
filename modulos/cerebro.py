@@ -114,6 +114,10 @@ Acciones posibles:
     Ejemplos: "qué órdenes tengo", "mis rutinas".
 59. Borrar una orden propia: {"accion": "borrar_orden", "parametro": "<nombre>"}
     Ejemplos: "borra la orden modo trabajo".
+60. Resumen del correo sin leer: {"accion": "correos", "parametro": ""}
+    Ejemplos: "¿tengo correos?", "léeme los correos", "algo importante en el correo".
+61. Buscar un correo: {"accion": "buscar_correo", "parametro": "<asunto o remitente>"}
+    Ejemplos: "busca el correo de la factura", "correos de Ana".
 - Si el usuario dice una frase que claramente NO es para ti (ej. "cariño, ¿dónde están las llaves?", "voy a poner la mesa"), devuelve {"accion": "ignorar", "parametro": ""}.
 - NUNCA devuelvas "ignorar" si la frase contiene "Jarvis" o una variante de su nombre: si te ha llamado, es para ti.
 - Ante la duda entre "ignorar" y "conversar", elige SIEMPRE "conversar": es peor quedarse callado que contestar de más.
@@ -562,6 +566,10 @@ def ejecutar_accion(accion, confirmado=False):
         elif tipo in ("crear_orden", "listar_ordenes", "borrar_orden", "usar_orden"):
             from modulos import ordenes
             responder(ordenes.ejecutar_accion(tipo, parametro))
+
+        elif tipo in ("correos", "buscar_correo"):
+            from modulos import correo
+            responder(correo.ejecutar(tipo, parametro))
 
         elif tipo == "diagnostico":
             try:

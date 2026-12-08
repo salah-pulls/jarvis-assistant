@@ -261,6 +261,11 @@
       "Jarvis, ¿qué órdenes tengo?"
       "Jarvis, borra la orden modo estudiar"
 
+  Correo (si está configurado):
+      "Jarvis, ¿tengo correos?"
+      "Jarvis, algo importante en el correo"
+      "Jarvis, busca el correo de la factura"
+
   Cocina:
       "Jarvis, ¿cómo se hace la carbonara?"
       "Jarvis, ¿qué cocino con huevos y patatas?"

@@ -137,6 +137,9 @@ def main():
         ["OPENWEATHER_API_KEY", "No", "openweathermap.org (puede tardar 2 h)"],
         ["TELEGRAM_TOKEN", "No", "Telegram → @BotFather → /newbot"],
         ["TELEGRAM_CHAT_ID", "No", "python -m modulos.telegram --id"],
+        ["EMAIL_DIRECCION / EMAIL_APP_PASSWORD", "No",
+         "Cuenta de Google → Seguridad → verificación en dos pasos → contraseñas de "
+         "aplicaciones (16 letras)"],
         ["GOOGLE_CLIENT_ID / SECRET", "No", "Google Cloud → Calendar API → OAuth escritorio"],
         ["SPOTIFY_CLIENT_ID / SECRET", "No", "developer.spotify.com/dashboard"],
         ["TMDB_API_KEY", "No", "themoviedb.org → Ajustes → API"],
@@ -240,6 +243,7 @@ def main():
         "«Jarvis, ¿cómo se hace la carbonara?»",
         "«Jarvis, dónde puedo ver Dune»",
         "«Jarvis, modo trabajo»",
+        "«Jarvis, ¿tengo correos?»",
         "«Jarvis, apágate»",
     ]:
         documento.add_paragraph(ejemplo, style="List Bullet")

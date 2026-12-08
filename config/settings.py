@@ -107,6 +107,21 @@ BRIEFING_AL_ARRANCAR = True
 RECORDATORIOS_ACTIVADOS = True
 RECORDATORIO_POR_DEFECTO_MIN = 5   # si no se entiende la hora, avisa dentro de estos minutos
 
+# --- Correo (IMAP) ---
+# Necesita EMAIL_DIRECCION y EMAIL_APP_PASSWORD en el .env (contraseña de aplicación,
+# no la normal). Sin ellos, la función simplemente no está disponible.
+CORREO_ACTIVADO = True
+CORREO_IMAP = "imap.gmail.com"      # si usas otro proveedor, cámbialo en el .env
+CORREO_CARPETA = "INBOX"
+CORREO_MAXIMO = 6                   # cuántos correos cuenta como mucho
+CORREO_BRIEFING = True              # incluir "tienes N correos sin leer" en el resumen del día
+# Remitentes o asuntos que consideras importantes (se buscan en minúsculas).
+CORREO_VIP = ()
+CORREO_ASUNTOS_IMPORTANTES = (
+    "factura", "recibo", "banco", "pedido", "envío", "envio", "urgente",
+    "cita", "reserva", "seguridad", "contraseña", "password", "pago",
+)
+
 # --- Telegram (avisos al móvil y órdenes por escrito) ---
 # Necesita TELEGRAM_TOKEN y TELEGRAM_CHAT_ID en el .env.
 TELEGRAM_ACTIVADO = True

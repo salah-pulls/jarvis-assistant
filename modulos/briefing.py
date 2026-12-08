@@ -54,6 +54,15 @@ def _recordatorios_resumidos():
     return lista
 
 
+def _correos_resumidos():
+    """'3 correos sin leer' si el correo está configurado; '' si no."""
+    try:
+        from modulos import correo
+        return correo.linea_para_briefing()
+    except Exception:  # noqa: BLE001
+        return ""
+
+
 def datos_del_dia(ahora=None):
     """Todo lo que el briefing necesita, en un solo diccionario."""
     ahora = ahora or datetime.now()
@@ -63,6 +72,7 @@ def datos_del_dia(ahora=None):
         "clima": _clima_resumido(obtener_clima()),
         "agenda": agenda.planes_del_dia("hoy"),
         "recordatorios": _recordatorios_resumidos(),
+        "correos": _correos_resumidos(),
         "bateria": obtener_bateria(),
     }
 
@@ -101,6 +111,10 @@ def construir_texto(datos=None, ahora=None):
     pendientes = datos.get("recordatorios") or []
     if pendientes:
         partes.append("Recordatorios: " + "; ".join(p["que"] for p in pendientes[:3]) + ".")
+
+    correos = datos.get("correos")
+    if correos:
+        partes.append(f"Tienes {correos}.")
 
     bateria = datos.get("bateria")
     if bateria:

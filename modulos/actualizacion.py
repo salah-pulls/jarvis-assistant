@@ -31,6 +31,7 @@ DESCRIPCIONES = {
     "accesibilidad.py": "los botones por accesibilidad",
     "recetas.py": "las recetas de cocina",
     "ordenes.py": "las órdenes propias (rutinas)",
+    "correo.py": "el correo",
     "cine.py": "el cine y las carteleras",
     "launchers.py": "los juegos de Steam y Epic",
     "escaner_apps.py": "el escáner de aplicaciones",
